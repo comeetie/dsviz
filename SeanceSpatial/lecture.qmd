@@ -394,7 +394,7 @@ mapviewOptions(leafletHeight=300)
 mapview(individus_tues,
          legend = TRUE,
         cex = 5, col.regions = "#217844", lwd = 0, alpha = 0.9,
-        layer.name = 'Individus tués',map.types='Stadia.AlidadeSmooth')
+        layer.name = 'Individus tués',map.types='Esri.WorldGrayCanvas')
 ```
 
 ## 
@@ -412,7 +412,7 @@ mapview(individus_tues,
         legend=TRUE,
         layer.name = 'Individus tués',
         cex="age", zcol="sexe", lwd=0, alpha=0.9,
-        map.types='Stadia.AlidadeSmooth'
+        map.types='Esri.WorldGrayCanvas'
        )
 ```
 
