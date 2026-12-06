@@ -377,7 +377,7 @@ mapviewOptions(leafletHeight=400)
 individus_tues <- accidents.2019.paris |>
   filter(grav == 2) |> # grav = 2 : individus tués
   mutate(age=2019-an_nais) # age
-mapview(individus_tues)
+mapview(individus_tues,map.types='OpenStreetMap.HOT')
 ```
 
 
@@ -394,7 +394,7 @@ mapviewOptions(leafletHeight=300)
 mapview(individus_tues,
          legend = TRUE,
         cex = 5, col.regions = "#217844", lwd = 0, alpha = 0.9,
-        layer.name = 'Individus tués')
+        layer.name = 'Individus tués',map.types='Stadia.AlidadeSmooth')
 ```
 
 ## 
@@ -411,7 +411,8 @@ mapviewOptions(leafletHeight=300)
 mapview(individus_tues,
         legend=TRUE,
         layer.name = 'Individus tués',
-        cex="age", zcol="sexe", lwd=0, alpha=0.9
+        cex="age", zcol="sexe", lwd=0, alpha=0.9,
+        map.types='Stadia.AlidadeSmooth'
        )
 ```
 
@@ -587,41 +588,6 @@ addresses <- tibble::tribble(
 lat_longs <- addresses |>
   tidygeocoder::geocode(addr, method = 'osm')
 lat_longs
-```
-
-
-## OSM data
-
-- [`osmdata`](https://github.com/ropensci/osmdata)
-
-```{r}
-library(osmdata)
-bb = c(4.75, 43.92, 4.85, 43.97) # Avignon
-roads <- opq (bbox = bb) |> 
-    add_osm_feature (key = "highway") |>
-    osmdata_sf()
-```
-
-##
-
-```{r}
-plot(roads$osm_lines |> dplyr::filter(highway=="primary") |> st_geometry(),lwd=1.5,col="#000000")
-plot(roads$osm_lines |> dplyr::filter(highway=="secondary") |> st_geometry(),lwd=1,add=TRUE,col="blue")
-plot(roads$osm_lines |> dplyr::filter(highway=="tertiary" | highway=="residential" ) |> st_geometry(),add=TRUE,col="orange")
-plot(roads$osm_lines |> dplyr::filter(highway=="living_street" ) |> st_geometry(),add=TRUE,col="red")
-```
-
-
-## networks 
-
-- [`sfnetworks`](https://luukvdmeer.github.io/sfnetworks/) et [`tidygraph`](https://tidygraph.data-imaginist.com/index.html)
-
-```{r}
-library(sfnetworks)
-rtype=c("primary","secondary","tertiary","residential")
-net = sfnetworks::as_sfnetwork(roads$osm_lines|> dplyr::filter(highway %in% rtype))
-plot(net|>activate("edges")|>st_geometry(),col="#444444")
-plot(net|>activate("nodes")|>st_geometry(),col="red", cex = 0.2,add=TRUE)
 ```
 
 
