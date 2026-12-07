@@ -119,5 +119,15 @@ Groups of 4 students :
 <li> +LLM discussions links</li>
 </ul>
 
+## Dead line 
+Groups of 4 students :
+
+<ul>
+<li> 17th January 2027
+<li> by e-mail at etienne.come[@]univ-eiffel.fr
+<li> with all the deliverables 
+<li> clear list of students names in the group
+</ul>
+
 
 
